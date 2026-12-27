@@ -1,1 +1,69 @@
 
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AutoAjuda Portugal</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f6fa;color:#17233b}
+header{background:#101d35;color:white;padding:22px;text-align:center}
+.logo{font-size:25px;font-weight:bold}
+.logo span{color:#e5b94c}
+.hero{background:linear-gradient(130deg,#101d35,#294a75);color:white;text-align:center;padding:65px 18px}
+.hero h1{font-size:34px}
+.hero p{font-size:17px}
+input{padding:14px;width:65%;max-width:350px;border:0;border-radius:6px;margin:8px}
+button{padding:14px 20px;background:#e5b94c;border:0;border-radius:6px;font-weight:bold}
+section{padding:40px 18px;text-align:center}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px;max-width:950px;margin:25px auto}
+.card{background:white;padding:25px;border-radius:12px;box-shadow:0 3px 12px #0001}
+.card h3{color:#23436d}
+.destaque{background:#e8edf5}
+footer{background:#101d35;color:white;text-align:center;padding:25px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">AUTO<span>AJUDA</span> PORTUGAL</div>
+<p>O seu parceiro na estrada</p>
+</header>
+<div class="hero">
+<h1>Encontre ajuda para o seu automóvel</h1>
+<p>Oficinas, mecânicos e serviços automóveis perto de si.</p>
+<input id="local" placeholder="Escreva a sua localidade">
+<button onclick="pesquisar()">Pesquisar</button>
+<p id="resultado"></p>
+</div>
+<section>
+<h2>Os nossos serviços</h2>
+<div class="cards">
+<div class="card"><h3>🔧 Mecânica</h3><p>Reparação e manutenção automóvel.</p></div>
+<div class="card"><h3>⚡ Eletricidade</h3><p>Diagnóstico e avarias elétricas.</p></div>
+<div class="card"><h3>✨ Polimento</h3><p>Estética e preparação automóvel.</p></div>
+<div class="card"><h3>🛞 Pneus</h3><p>Montagem e alinhamento.</p></div>
+</div>
+</section>
+<section class="destaque">
+<h2>Tem uma oficina ou é mecânico?</h2>
+<p>Divulgue os seus serviços no AutoAjuda Portugal.</p>
+<button onclick="alert('Brevemente disponível!')">Quero anunciar</button>
+</section>
+<section>
+<h2>Começamos no Algarve</h2>
+<p>O nosso objetivo é ligar clientes e profissionais em todo Portugal.</p>
+</section>
+<footer>
+<p>© 2026 AutoAjuda Portugal</p>
+<p>Todos os direitos reservados.</p>
+</footer>
+<script>
+function pesquisar(){
+let local=document.getElementById('local').value.trim();
+document.getElementById('resultado').textContent=local?'Em breve: profissionais disponíveis em '+local:'Indique uma localidade.';
+}
+</script>
+</body>
+</html>
+
