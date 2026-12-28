@@ -89,10 +89,14 @@ footer{background:#101d35;color:white;text-align:center;padding:25px}
 
 <script>
 function pesquisar(){
-let local=document.getElementById('local').value.trim();
-document.getElementById('resultado').textContent=local?'Em breve: profissionais disponíveis em '+local:'Indique uma localidade.';
-}
+const local = document.getElementById('local').value.trim();
+const resultado = document.getElementById('resultado');
 
+if(local === ''){
+resultado.textContent = 'Indique uma localidade.';
+} else {
+resultado.textContent = 'Em breve: profissionais disponíveis em ' + local;
+}
 function procurarOficina(){
 let local=document.getElementById('pesquisaOficina').value.trim();
 let resultado=document.getElementById('resultadoOficinas');
