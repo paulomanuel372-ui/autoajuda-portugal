@@ -48,7 +48,16 @@ footer{background:#101d35;color:white;text-align:center;padding:25px}
 <section class="destaque">
 <h2>Tem uma oficina ou é mecânico?</h2>
 <p>Divulgue os seus serviços no AutoAjuda Portugal.</p>
-<button onclick="alert('Brevemente disponível!')">Quero anunciar</button>
+<form action="mailto:autoajudaportugal@gmail.com" method="post" enctype="text/plain">
+  <p><input type="text" name="Nome" placeholder="O seu nome" required></p>
+  <p><input type="text" name="Oficina" placeholder="Nome da oficina ou profissional" required></p>
+  <p><input type="text" name="Serviço" placeholder="Serviço que presta" required></p>
+  <p><input type="text" name="Localidade" placeholder="Localidade ou concelho" required></p>
+  <p><input type="tel" name="Telefone" placeholder="Telefone de contacto" required></p>
+  <p><input type="email" name="Email" placeholder="O seu email" required></p>
+  <p><textarea name="Descrição" placeholder="Descreva os seus serviços" rows="4"></textarea></p>
+  <button type="submit">Enviar candidatura</button>
+</form>
 </section>
 <section>
 <h2>Começamos no Algarve</h2>
