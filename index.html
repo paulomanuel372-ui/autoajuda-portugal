@@ -60,6 +60,18 @@ footer{background:#101d35;color:white;text-align:center;padding:25px}
 </form>
 </section>
 <section>
+<h2>🔧 Encontre uma oficina ou mecânico</h2>
+<p>Procure profissionais e serviços automóveis na sua zona.</p>
+
+<input type="text" id="pesquisaOficina" placeholder="Escreva a sua localidade">
+
+<button onclick="procurarOficina()">Pesquisar</button>
+
+<div id="resultadoOficinas" class="cards">
+<p>Em breve, encontrará aqui oficinas e mecânicos registados.</p>
+</div>
+</section>
+<section>
 <h2>Começamos no Algarve</h2>
 <p>O nosso objetivo é ligar clientes e profissionais em todo Portugal.</p>
 </section>
@@ -71,6 +83,17 @@ footer{background:#101d35;color:white;text-align:center;padding:25px}
 function pesquisar(){
 let local=document.getElementById('local').value.trim();
 document.getElementById('resultado').textContent=local?'Em breve: profissionais disponíveis em '+local:'Indique uma localidade.';
+}
+function procurarOficina(){
+  let local = document.getElementById('pesquisaOficina').value.trim();
+  let resultado = document.getElementById('resultadoOficinas');
+
+  if(local === ''){
+    resultado.textContent = 'Indique uma localidade para pesquisar.';
+    return;
+  }
+
+  resultado.textContent = 'Ainda não temos oficinas registadas em ' + local + '. Estamos a preparar a nossa rede de profissionais!';
 }
 </script>
   <p style="text-align:center; padding:15px;">
