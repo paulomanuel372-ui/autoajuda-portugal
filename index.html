@@ -14,8 +14,8 @@ header{background:#101d35;color:white;padding:22px;text-align:center}
 .hero{background:linear-gradient(130deg,#101d35,#294a75);color:white;text-align:center;padding:65px 18px}
 .hero h1{font-size:34px}
 .hero p{font-size:17px}
-input{padding:14px;width:65%;max-width:350px;border:0;border-radius:6px;margin:8px}
-button{padding:14px 20px;background:#e5b94c;border:0;border-radius:6px;font-weight:bold}
+input,textarea{padding:14px;width:90%;max-width:350px;border:0;border-radius:6px;margin:8px;font-family:Arial,sans-serif}
+button{padding:14px 20px;background:#e5b94c;border:0;border-radius:6px;font-weight:bold;cursor:pointer}
 section{padding:40px 18px;text-align:center}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px;max-width:950px;margin:25px auto}
 .card{background:white;padding:25px;border-radius:12px;box-shadow:0 3px 12px #0001}
@@ -25,17 +25,20 @@ footer{background:#101d35;color:white;text-align:center;padding:25px}
 </style>
 </head>
 <body>
+
 <header>
 <div class="logo">AUTO<span>AJUDA</span> PORTUGAL</div>
 <p>O seu parceiro na estrada</p>
 </header>
+
 <div class="hero">
 <h1>Encontre ajuda para o seu automóvel</h1>
 <p>Oficinas, mecânicos e serviços automóveis perto de si.</p>
 <input id="local" placeholder="Escreva a sua localidade">
-<button onclick="procurarOficina()">Pesquisar</button>
+<button onclick="pesquisar()">Pesquisar</button>
 <p id="resultado"></p>
 </div>
+
 <section>
 <h2>Os nossos serviços</h2>
 <div class="cards">
@@ -45,64 +48,65 @@ footer{background:#101d35;color:white;text-align:center;padding:25px}
 <div class="card"><h3>🛞 Pneus</h3><p>Montagem e alinhamento.</p></div>
 </div>
 </section>
+
 <section class="destaque">
 <h2>Tem uma oficina ou é mecânico?</h2>
 <p>Divulgue os seus serviços no AutoAjuda Portugal.</p>
 <form action="mailto:autoajudaportugal@gmail.com" method="post" enctype="text/plain">
-  <p><input type="text" name="Nome" placeholder="O seu nome" required></p>
-  <p><input type="text" name="Oficina" placeholder="Nome da oficina ou profissional" required></p>
-  <p><input type="text" name="Serviço" placeholder="Serviço que presta" required></p>
-  <p><input type="text" name="Localidade" placeholder="Localidade ou concelho" required></p>
-  <p><input type="tel" name="Telefone" placeholder="Telefone de contacto" required></p>
-  <p><input type="email" name="Email" placeholder="O seu email" required></p>
-  <p><textarea name="Descrição" placeholder="Descreva os seus serviços" rows="4"></textarea></p>
-  <button type="submit">Enviar candidatura</button>
+<p><input type="text" name="Nome" placeholder="O seu nome" required></p>
+<p><input type="text" name="Oficina" placeholder="Nome da oficina ou profissional" required></p>
+<p><input type="text" name="Serviço" placeholder="Serviço que presta" required></p>
+<p><input type="text" name="Localidade" placeholder="Localidade ou concelho" required></p>
+<p><input type="tel" name="Telefone" placeholder="Telefone de contacto" required></p>
+<p><input type="email" name="Email" placeholder="O seu email" required></p>
+<p><textarea name="Descrição" placeholder="Descreva os seus serviços" rows="4"></textarea></p>
+<button type="submit">Enviar candidatura</button>
 </form>
 </section>
+
 <section>
 <h2>🔧 Encontre uma oficina ou mecânico</h2>
 <p>Procure profissionais e serviços automóveis na sua zona.</p>
-
 <input type="text" id="pesquisaOficina" placeholder="Escreva a sua localidade">
-
 <button onclick="procurarOficina()">Pesquisar</button>
-
 <div id="resultadoOficinas" class="cards">
 <p>Em breve, encontrará aqui oficinas e mecânicos registados.</p>
 </div>
 </section>
+
 <section>
 <h2>Começamos no Algarve</h2>
 <p>O nosso objetivo é ligar clientes e profissionais em todo Portugal.</p>
 </section>
+
 <footer>
 <p>© 2026 AutoAjuda Portugal</p>
 <p>Todos os direitos reservados.</p>
+<p>Contacte-nos:
+<a href="mailto:autoajudaportugal@gmail.com" style="color:#e5b94c;">autoajudaportugal@gmail.com</a>
+</p>
 </footer>
+
 <script>
 function pesquisar(){
 let local=document.getElementById('local').value.trim();
 document.getElementById('resultado').textContent=local?'Em breve: profissionais disponíveis em '+local:'Indique uma localidade.';
 }
-<script>
-  function procurarOficina(){
-  let local = document.getElementById('pesquisaOficina').value.trim();
-  let resultado = document.getElementById('resultadoOficinas');
 
-  if(local === ''){
-    resultado.textContent = 'Indique uma localidade para pesquisar.';
-    return;
-  }
+function procurarOficina(){
+let local=document.getElementById('pesquisaOficina').value.trim();
+let resultado=document.getElementById('resultadoOficinas');
 
-  resultado.textContent = 'Ainda não temos oficinas registadas em ' + local + '. Estamos a preparar a nossa rede de profissionais!';
+if(local===''){
+resultado.textContent='Indique uma localidade para pesquisar.';
+return;
+}
+
+resultado.textContent='Ainda não temos oficinas registadas em '+local+'. Estamos a preparar a nossa rede de profissionais!';
 }
 </script>
-  <p style="text-align:center; padding:15px;">
-  Contacte-nos:
-  <a href="mailto:autoajudaportugal@gmail.com" style="color:#e5b94c;">
-    autoajudaportugal@gmail.com
-  </a>
-</p>
+
 </body>
 </html>
+
 
